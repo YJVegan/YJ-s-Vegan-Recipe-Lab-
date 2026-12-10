@@ -6,7 +6,7 @@
     <!-- 2026-11-05 新增：讓手機看網頁時版面正常縮放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Vegan Recipe Lab</title>
-    <link rel="stylesheet" href="style.css?v=20261210-3">
+    <link rel="stylesheet" href="style.css?v=20261210-4">
 </head>
 
 <body data-lang="zh">
@@ -30,10 +30,15 @@
         </div>
     </header>
 
+    <section class="recipe-index" aria-label="Recipe index">
+        <h2><span class="lang-zh">📚 食譜目錄</span><span class="lang-en">📚 Recipe Index</span></h2>
+        <div id="recipe-index-grid" class="recipe-index-grid"></div>
+    </section>
+
     <h2>🍰 Desserts</h2>
 
     <!-- 2026-11-05 更新：巧克力熔岩蛋糕卡片改成雙語完整版（食材 + 做法） -->
-    <div class="recipe-card">
+    <div class="recipe-card" id="chocolate-fondant">
         <h3><span class="lang-zh">🍫 巧克力熔岩蛋糕</span><span class="lang-en">🍫 Chocolate Fondant</span></h3>
         
         <p class="meta"><span class="lang-zh">⭐ 9/10 · ⭐ Sal Approved · 份量：3–4 個</span><span class="lang-en">⭐ 9/10 · ⭐ Sal Approved · Makes 3–4</span></p>
@@ -81,7 +86,7 @@
     <h2>🥐 Pastry</h2>
 
     <!-- 2026-12-10 更新：鳳梨酥卡片改成雙語完整版 -->
-    <div class="recipe-card">
+    <div class="recipe-card" id="taiwanese-pineapple-cakes">
         <h3><span class="lang-zh">🍍 台式純素鳳梨酥</span><span class="lang-en">🍍 Taiwanese Vegan Pineapple Cakes</span></h3>
         
         <p class="meta"><span class="lang-zh">⭐ 8/10 · 份量：約 10–12 顆</span><span class="lang-en">⭐ 8/10 · Makes about 10–12</span></p>
@@ -236,6 +241,53 @@
                         });
                     });
                 });
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            var indexGrid = document.getElementById('recipe-index-grid');
+            var cards = document.querySelectorAll('.recipe-card');
+
+            function setCardOpen(card, open) {
+                card.classList.toggle('collapsed', !open);
+                var toggle = card.querySelector('.recipe-toggle');
+                if (toggle) {
+                    toggle.setAttribute('aria-expanded', String(open));
+                    toggle.innerHTML = open
+                        ? '<span class="lang-zh">收起食譜 ↑</span><span class="lang-en">Close recipe ↑</span>'
+                        : '<span class="lang-zh">查看食譜 ↓</span><span class="lang-en">View recipe ↓</span>';
+                }
+            }
+
+            cards.forEach(function (card, index) {
+                var title = card.querySelector('h3');
+                var meta = card.querySelector('.meta');
+                var scaler = card.querySelector('.serving-scaler');
+
+                var toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'recipe-toggle';
+                toggle.addEventListener('click', function () {
+                    setCardOpen(card, card.classList.contains('collapsed'));
+                });
+                if (scaler) {
+                    scaler.insertAdjacentElement('afterend', toggle);
+                }
+
+                if (indexGrid && title) {
+                    var indexCard = document.createElement('button');
+                    indexCard.type = 'button';
+                    indexCard.className = 'recipe-index-card';
+                    indexCard.innerHTML = '<strong>' + title.innerHTML + '</strong>' + (meta ? '<span>' + meta.innerHTML + '</span>' : '');
+                    indexCard.addEventListener('click', function () {
+                        setCardOpen(card, true);
+                        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    indexGrid.appendChild(indexCard);
+                }
+
+                setCardOpen(card, index === 0);
             });
         })();
     </script>

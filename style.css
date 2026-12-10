@@ -160,6 +160,67 @@ h2 {
     box-shadow: 6px 6px 0 var(--pink);
 }
 
+.recipe-index {
+    width: min(920px, 100%);
+    margin: 44px auto 0;
+}
+
+.recipe-index h2 {
+    width: auto;
+    margin: 0 0 20px;
+}
+
+.recipe-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.recipe-index-card {
+    appearance: none;
+    padding: 20px;
+    color: var(--ink);
+    text-align: left;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--mint);
+    font: inherit;
+    cursor: pointer;
+}
+
+.recipe-index-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.recipe-index-card span {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.recipe-toggle {
+    appearance: none;
+    display: inline-block;
+    margin: 2px 0 18px;
+    padding: 8px 18px;
+    color: #fff;
+    background: var(--leaf);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--yellow);
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.recipe-card.collapsed > *:not(h3):not(.meta):not(.serving-scaler):not(.recipe-toggle) {
+    display: none;
+}
+
 .recipe-card {
     position: relative;
     overflow: hidden;
