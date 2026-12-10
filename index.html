@@ -6,7 +6,7 @@
     <!-- 2026-11-05 新增：讓手機看網頁時版面正常縮放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Vegan Recipe Lab</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261210-2">
 </head>
 
 <body data-lang="zh">
@@ -149,18 +149,35 @@
     </div>
 
     <script>
-        const languageButtons = document.querySelectorAll('[data-set-lang]');
-        function setLanguage(language) {
-            document.body.dataset.lang = language;
-            languageButtons.forEach((button) => {
-                button.classList.toggle('active', button.dataset.setLang === language);
+        (function () {
+            var languageButtons = document.querySelectorAll('[data-set-lang]');
+
+            function setLanguage(language) {
+                document.body.setAttribute('data-lang', language);
+                languageButtons.forEach(function (button) {
+                    button.classList.toggle('active', button.getAttribute('data-set-lang') === language);
+                });
+                try {
+                    localStorage.setItem('recipe-lab-language', language);
+                } catch (error) {
+                    // Language switching still works if storage is unavailable.
+                }
+            }
+
+            languageButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    setLanguage(button.getAttribute('data-set-lang'));
+                });
             });
-            localStorage.setItem('recipe-lab-language', language);
-        }
-        languageButtons.forEach((button) => {
-            button.addEventListener('click', () => setLanguage(button.dataset.setLang));
-        });
-        setLanguage(localStorage.getItem('recipe-lab-language') || 'zh');
+
+            var savedLanguage = 'zh';
+            try {
+                savedLanguage = localStorage.getItem('recipe-lab-language') || 'zh';
+            } catch (error) {
+                savedLanguage = 'zh';
+            }
+            setLanguage(savedLanguage);
+        })();
     </script>
 </body>
 </html>
