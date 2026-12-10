@@ -1,47 +1,365 @@
+/* Vegan Recipe Lab — cute kitchen-lab style */
+:root {
+    --cream: #fff8ec;
+    --paper: #fffdf8;
+    --ink: #3d2a1f;
+    --muted: #7a6a5f;
+    --leaf: #4f9d69;
+    --leaf-dark: #2f7d4f;
+    --mint: #dff3e4;
+    --peach: #ffd9c7;
+    --pink: #f7b7c8;
+    --yellow: #ffe29a;
+    --line: #eadbc8;
+    --shadow: 0 18px 45px rgba(93, 64, 55, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px;
+    margin: 0;
+    padding: 32px 18px 64px;
+    color: var(--ink);
+    font-family: "Hiragino Maru Gothic ProN", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+    line-height: 1.75;
+    background:
+        radial-gradient(circle at 12% 8%, rgba(255, 226, 154, 0.55), transparent 28rem),
+        radial-gradient(circle at 88% 18%, rgba(247, 183, 200, 0.42), transparent 24rem),
+        linear-gradient(rgba(79, 157, 105, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 157, 105, 0.07) 1px, transparent 1px),
+        var(--cream);
+    background-size: auto, auto, 28px 28px, 28px 28px, auto;
+}
+
+.hero,
+.recipe-card {
+    width: min(920px, 100%);
+    margin-inline: auto;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(34px, 7vw, 64px) clamp(22px, 6vw, 56px);
+    text-align: center;
+    background: rgba(255, 253, 248, 0.92);
+    border: 3px solid var(--ink);
+    border-radius: 36px;
+    box-shadow: 10px 12px 0 var(--mint), var(--shadow);
+}
+
+.hero::before,
+.hero::after {
+    position: absolute;
+    font-size: clamp(34px, 7vw, 64px);
+    opacity: 0.9;
+}
+
+.hero::before {
+    content: "🧪";
+    top: 22px;
+    left: 26px;
+    transform: rotate(-10deg);
+}
+
+.hero::after {
+    content: "🍍";
+    right: 26px;
+    bottom: 18px;
+    transform: rotate(10deg);
+}
+
+.hero-badge {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 14px;
+    color: var(--leaf-dark);
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--mint);
+    border: 2px dashed var(--leaf);
+    border-radius: 999px;
 }
 
 h1 {
-    text-align: center;
+    margin: 0;
+    font-size: clamp(2.25rem, 7vw, 4.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+}
+
+.intro {
+    margin: 16px 0 4px;
+    color: var(--muted);
+    font-size: clamp(1rem, 2.6vw, 1.2rem);
+}
+
+.hero-subtitle {
+    margin: 0;
+    color: var(--leaf-dark);
+    font-weight: 700;
+}
+
+.language-switcher {
+    display: inline-flex;
+    gap: 4px;
+    margin-top: 26px;
+    padding: 5px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--yellow);
+}
+
+.language-switcher button {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 18px;
+    color: var(--muted);
+    background: transparent;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.language-switcher button.active {
+    color: #fff;
+    background: var(--leaf);
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.hero-tags span {
+    padding: 6px 13px;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
 }
 
 h2 {
-    margin-top: 30px;
-}
-.intro {
-    text-align: center;
-    color: #666;
-    margin-bottom: 40px;
+    width: min(920px, 100%);
+    margin: 52px auto 20px;
+    padding: 10px 20px;
+    font-size: clamp(1.45rem, 4vw, 2rem);
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 6px 6px 0 var(--pink);
 }
 
 .recipe-card {
-    border: 1px solid #ddd;
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 34px;
+    padding: clamp(24px, 5vw, 44px);
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 32px;
+    box-shadow: 9px 10px 0 var(--peach), var(--shadow);
+}
+
+.recipe-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 14px;
+    background: repeating-linear-gradient(90deg, var(--leaf) 0 34px, var(--yellow) 34px 68px, var(--pink) 68px 102px);
 }
 
 .recipe-card h3 {
-    margin-top: 0;
-    font-size: 24px;
+    margin: 12px 0 8px;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.25;
 }
 
-/* 2026-11-05 新增：雙語卡片用的小樣式 */
-/* 英文標題和英文介紹：灰色、小一點，跟中文區分開 */
-.title-en,
+.meta {
+    display: inline-block;
+    margin: 8px 0 18px;
+    padding: 6px 14px;
+    color: #7a4b00;
+    background: #fff3cf;
+    border: 2px dashed #e8b64c;
+    border-radius: 999px;
+    font-weight: 800;
+}
+
 .desc-en {
-    color: #777;
-    font-size: 0.9em;
-    margin-top: -8px;
+    color: var(--muted);
 }
 
-/* 筆記區：淺綠色底，之後有心得就寫在這裡 */
+.recipe-card h4 {
+    margin: 38px 0 16px;
+    padding-bottom: 8px;
+    color: var(--leaf-dark);
+    font-size: 1.35rem;
+    border-bottom: 3px dotted var(--leaf);
+}
+
+.recipe-card h5 {
+    display: inline-block;
+    margin: 24px 0 12px;
+    padding: 4px 12px;
+    color: var(--leaf-dark);
+    background: var(--mint);
+    border-radius: 999px;
+    font-size: 1rem;
+}
+
+.recipe-card ul,
+.recipe-card ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-card ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.recipe-card ul li {
+    padding: 11px 14px;
+    background: #fffaf1;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+}
+
+.recipe-card ol {
+    counter-reset: recipe-step;
+}
+
+.recipe-card ol li {
+    position: relative;
+    margin: 0 0 14px;
+    padding: 16px 18px 16px 64px;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+}
+
+.recipe-card ol li::before {
+    counter-increment: recipe-step;
+    content: counter(recipe-step);
+    position: absolute;
+    top: 15px;
+    left: 16px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    background: var(--leaf);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-weight: 900;
+    line-height: 1;
+}
+
 .note {
-    background: #f1f8e9;
-    border-radius: 8px;
-    padding: 12px;
+    margin-top: 32px;
+    padding: 20px 22px;
+    background:
+        repeating-linear-gradient(transparent, transparent 31px, rgba(79, 157, 105, 0.16) 32px),
+        #f4fbef;
+    border: 2px dashed var(--leaf);
+    border-radius: 22px;
+}
+
+.note ul {
+    display: block;
+}
+
+.note li {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.recipe-photo {
+    display: block;
+    width: 100%;
+    margin: 18px 0;
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+}
+
+/* Language display: one language at a time, or both when selected. */
+body[data-lang="zh"] .lang-en,
+body[data-lang="en"] .lang-zh {
+    display: none;
+}
+
+body[data-lang="both"] .step-en {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+body[data-lang="both"] li .lang-en::before {
+    content: " · ";
+    color: var(--muted);
+}
+
+body[data-lang="both"] li .step-en::before {
+    content: "";
+}
+
+body[data-lang="both"] h3 .lang-en,
+body[data-lang="both"] h4 .lang-en,
+body[data-lang="both"] h5 .lang-en {
+    color: var(--muted);
+    font-size: 0.72em;
+}
+
+body[data-lang="both"] h3 .lang-en::before,
+body[data-lang="both"] h4 .lang-en::before,
+body[data-lang="both"] h5 .lang-en::before {
+    content: " · ";
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 18px 12px 44px;
+    }
+
+    .hero {
+        border-radius: 28px;
+        box-shadow: 6px 7px 0 var(--mint), var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+        opacity: 0.55;
+    }
+
+    .recipe-card {
+        border-radius: 26px;
+        box-shadow: 6px 7px 0 var(--peach), var(--shadow);
+    }
+
+    .recipe-card ul {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-card ol li {
+        padding-left: 58px;
+    }
+
+    .language-switcher button {
+        padding-inline: 14px;
+    }
 }
