@@ -6,7 +6,7 @@
     <!-- 2026-11-05 新增：讓手機看網頁時版面正常縮放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Vegan Recipe Lab</title>
-    <link rel="stylesheet" href="style.css?v=20261210-4">
+    <link rel="stylesheet" href="style.css?v=20261210-5">
 </head>
 
 <body data-lang="zh">
@@ -17,7 +17,7 @@
         <p class="intro">
             Recipes I actually made, tested &amp; improved.
         </p>
-        <p class="hero-subtitle">純素食譜實驗室 · 中英雙語紀錄</p>
+        <p class="hero-subtitle"><span class="lang-zh">純素食譜實驗室 · 中英雙語紀錄</span><span class="lang-en">A bilingual vegan recipe lab</span></p>
         <div class="language-switcher" aria-label="Language display">
             <button type="button" data-set-lang="zh" class="active">中文</button>
             <button type="button" data-set-lang="en">English</button>
@@ -31,11 +31,11 @@
     </header>
 
     <section class="recipe-index" aria-label="Recipe index">
-        <h2><span class="lang-zh">📚 食譜目錄</span><span class="lang-en">📚 Recipe Index</span></h2>
+        <h2><span class="lang-zh">📚 食譜目錄</span><span class="lang-en">Recipe Index</span></h2>
         <div id="recipe-index-grid" class="recipe-index-grid"></div>
     </section>
 
-    <h2>🍰 Desserts</h2>
+    <h2><span class="lang-zh">🍰 甜點</span><span class="lang-en">Desserts</span></h2>
 
     <!-- 2026-11-05 更新：巧克力熔岩蛋糕卡片改成雙語完整版（食材 + 做法） -->
     <div class="recipe-card" id="chocolate-fondant">
@@ -83,7 +83,7 @@
         <p class="note"><strong><span class="lang-zh">我的筆記：</span><span class="lang-en">My notes:</span></strong><span class="lang-zh">（之後再補）</span><span class="lang-en"> (To be added.)</span></p>
     </div>
 
-    <h2>🥐 Pastry</h2>
+    <h2><span class="lang-zh">🥐 烘焙</span><span class="lang-en">Pastry</span></h2>
 
     <!-- 2026-12-10 更新：鳳梨酥卡片改成雙語完整版 -->
     <div class="recipe-card" id="taiwanese-pineapple-cakes">
@@ -234,7 +234,7 @@
                     button.addEventListener('click', function () {
                         var multiplier = Number(button.getAttribute('data-scale'));
                         ingredientTexts.forEach(function (span) {
-                            span.textContent = scaleText(span.dataset.originalText, multiplier);
+                            span.textContent = multiplier === 1 ? span.dataset.originalText : scaleText(span.dataset.originalText, multiplier);
                         });
                         buttons.forEach(function (item) {
                             item.classList.toggle('active', item === button);

@@ -217,7 +217,7 @@ h2 {
     cursor: pointer;
 }
 
-.recipe-card.collapsed > *:not(h3):not(.meta):not(.serving-scaler):not(.recipe-toggle) {
+.recipe-card.collapsed > *:not(h3):not(.meta):not(.recipe-toggle) {
     display: none;
 }
 
@@ -425,6 +425,14 @@ body[data-lang="both"] h5 .lang-en {
 body[data-lang="both"] h3 .lang-en::before,
 body[data-lang="both"] h4 .lang-en::before,
 body[data-lang="both"] h5 .lang-en::before {
+    content: " · ";
+}
+
+body[data-lang="both"] h2 .lang-en::before,
+body[data-lang="both"] .meta .lang-en::before,
+body[data-lang="both"] .recipe-index-card .lang-en::before,
+body[data-lang="both"] .hero-subtitle .lang-en::before,
+body[data-lang="both"] .scaler-label .lang-en::before {
     content: " · ";
 }
 
