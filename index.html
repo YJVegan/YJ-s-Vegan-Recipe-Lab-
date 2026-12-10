@@ -6,7 +6,7 @@
     <!-- 2026-11-05 新增：讓手機看網頁時版面正常縮放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Vegan Recipe Lab</title>
-    <link rel="stylesheet" href="style.css?v=20261210-2">
+    <link rel="stylesheet" href="style.css?v=20261210-3">
 </head>
 
 <body data-lang="zh">
@@ -37,13 +37,21 @@
         <h3><span class="lang-zh">🍫 巧克力熔岩蛋糕</span><span class="lang-en">🍫 Chocolate Fondant</span></h3>
         
         <p class="meta"><span class="lang-zh">⭐ 9/10 · ⭐ Sal Approved · 份量：3–4 個</span><span class="lang-en">⭐ 9/10 · ⭐ Sal Approved · Makes 3–4</span></p>
+        <div class="serving-scaler" aria-label="Adjust ingredient quantities">
+            <span class="scaler-label"><span class="lang-zh">份量倍數</span><span class="lang-en">Scale</span></span>
+            <button type="button" data-scale="0.5">½×</button>
+            <button type="button" data-scale="1" class="active">1×</button>
+            <button type="button" data-scale="1.5">1.5×</button>
+            <button type="button" data-scale="2">2×</button>
+            <button type="button" data-scale="3">3×</button>
+        </div>
 
         <p class="lang-zh">純素巧克力熔岩蛋糕，切開會有流心的巧克力。</p>
         <p class="desc-en lang-en">Vegan chocolate fondant with a gooey chocolate center.</p>
 
 
         <h4><span class="lang-zh">食材</span><span class="lang-en">Ingredients</span></h4>
-        <ul>
+        <ul class="ingredients">
             <li><span class="lang-zh"><span class="lang-zh">香蕉泥 50 g</span><span class="lang-en">Mashed banana 50 g</span></li>
             <li><span class="lang-zh">純素奶油 40 g</span><span class="lang-en">Vegan butter 40 g</span></li>
             <li><span class="lang-zh">豆奶 35 g</span><span class="lang-en">Soy milk 35 g</span></li>
@@ -77,6 +85,14 @@
         <h3><span class="lang-zh">🍍 台式純素鳳梨酥</span><span class="lang-en">🍍 Taiwanese Vegan Pineapple Cakes</span></h3>
         
         <p class="meta"><span class="lang-zh">⭐ 8/10 · 份量：約 10–12 顆</span><span class="lang-en">⭐ 8/10 · Makes about 10–12</span></p>
+        <div class="serving-scaler" aria-label="Adjust ingredient quantities">
+            <span class="scaler-label"><span class="lang-zh">份量倍數</span><span class="lang-en">Scale</span></span>
+            <button type="button" data-scale="0.5">½×</button>
+            <button type="button" data-scale="1" class="active">1×</button>
+            <button type="button" data-scale="1.5">1.5×</button>
+            <button type="button" data-scale="2">2×</button>
+            <button type="button" data-scale="3">3×</button>
+        </div>
 
         <p class="lang-zh">無麥芽糖、中筋麵粉、砂糖＋楓糖漿版。外皮酥鬆、奶油香明顯，帶一點楓糖香；鳳梨餡酸甜濃郁。</p>
         <p class="desc-en lang-en">Made without maltose, using all-purpose flour, granulated sugar, and maple syrup. The pastry is crisp and buttery with a hint of maple, and the pineapple filling is sweet, tangy, and concentrated.</p>
@@ -84,7 +100,7 @@
         <h4><span class="lang-zh">食材</span><span class="lang-en">Ingredients</span></h4>
 
         <h5><span class="lang-zh">鳳梨餡</span><span class="lang-en">Pineapple filling</span></h5>
-        <ul>
+        <ul class="ingredients">
             <li><span class="lang-zh"><span class="lang-zh">新鮮鳳梨 500 g</span><span class="lang-en">Fresh pineapple 500 g</span></li>
             <li><span class="lang-zh">顆粒砂糖 70 g</span><span class="lang-en">Granulated sugar 70 g</span></li>
             <li><span class="lang-zh">萊姆汁 5 g</span><span class="lang-en">Lime juice 5 g</span></li>
@@ -92,7 +108,7 @@
         </ul>
 
         <h5><span class="lang-zh">純素酥皮</span><span class="lang-en">Vegan pastry</span></h5>
-        <ul>
+        <ul class="ingredients">
             <li><span class="lang-zh">純素奶油 100 g</span><span class="lang-en">Vegan butter 100 g</span></li>
             <li><span class="lang-zh">顆粒砂糖 25 g</span><span class="lang-en">Granulated sugar 25 g</span></li>
             <li><span class="lang-zh">楓糖漿 10 g</span><span class="lang-en">Maple syrup 10 g</span></li>
@@ -177,6 +193,50 @@
                 savedLanguage = 'zh';
             }
             setLanguage(savedLanguage);
+        })();
+    </script>
+    <script>
+        (function () {
+            function formatNumber(value) {
+                var rounded = Math.round(value * 100) / 100;
+                return String(rounded).replace(/\.0+$/, '').replace(/(\.\d)0$/, '$1');
+            }
+
+            function scaleText(text, multiplier) {
+                return text.replace(/(\d+\/\d+|\d+(?:\.\d+)?)(\s*[–-]\s*)(\d+\/\d+|\d+(?:\.\d+)?)|(\d+\/\d+|\d+(?:\.\d+)?)/g, function (match, first, separator, second, single) {
+                    function valueOf(token) {
+                        if (token.indexOf('/') !== -1) {
+                            var parts = token.split('/');
+                            return Number(parts[0]) / Number(parts[1]);
+                        }
+                        return Number(token);
+                    }
+                    if (single) {
+                        return formatNumber(valueOf(single) * multiplier);
+                    }
+                    return formatNumber(valueOf(first) * multiplier) + separator + formatNumber(valueOf(second) * multiplier);
+                });
+            }
+
+            document.querySelectorAll('.recipe-card').forEach(function (card) {
+                var ingredientTexts = card.querySelectorAll('.ingredients li span');
+                ingredientTexts.forEach(function (span) {
+                    span.dataset.originalText = span.textContent;
+                });
+
+                var buttons = card.querySelectorAll('.serving-scaler button[data-scale]');
+                buttons.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        var multiplier = Number(button.getAttribute('data-scale'));
+                        ingredientTexts.forEach(function (span) {
+                            span.textContent = scaleText(span.dataset.originalText, multiplier);
+                        });
+                        buttons.forEach(function (item) {
+                            item.classList.toggle('active', item === button);
+                        });
+                    });
+                });
+            });
         })();
     </script>
 </body>
